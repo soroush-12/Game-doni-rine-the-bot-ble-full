@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dinorine-bale-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run_render.py
+    healthCheckPath: /health
+    envVars:
+      - key: BALE_BOT_TOKEN
+        sync: false
+      - key: DINORINE_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.11
